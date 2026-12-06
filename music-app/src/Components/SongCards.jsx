@@ -17,17 +17,16 @@ export default function SongCards({ cover, title, artist, centerText = false, on
           </span>
                 )}
             </div>
-
             <h3
                 className={`font-semibold text-white truncate ${
-                    centerText ? 'text-[11px] text-center' : 'text-xs'
+                    centerText ? 'text-[11px] md:text-sm text-center' : 'text-xs md:text-sm'
                 }`}
             >
                 {title}
             </h3>
             <p
                 className={`text-neutral-400 truncate ${
-                    centerText ? 'text-[10px] text-center' : 'text-[11px]'
+                    centerText ? 'text-[10px] md:text-xs text-center' : 'text-[11px] md:text-xs'
                 }`}
             >
                 {artist}

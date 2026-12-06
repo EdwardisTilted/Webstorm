@@ -6,8 +6,8 @@ export default function FooterBar({ activeTab, onTabChange }) {
     ];
 
     return (
-        <nav className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-black/95 border-t border-neutral-800 px-6 py-2.5 flex justify-around items-center z-20">
-            {navItems.map((item) => {
+        <nav className="fixed bottom-0 left-0 right-0 w-full bg-black/95 border-t border-neutral-800 px-6 py-2.5 flex justify-around items-center z-20">
+        {navItems.map((item) => {
                 const isActive = activeTab === item.id;
                 return (
                     <button
