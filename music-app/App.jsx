@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import homeData from './Data/HomeData.json';
-import TopBar from './Components/TopBar';
-import MediaCard from './Components/SongCards';
-import BottomNav from './Components/FooterBar';
+import TopBar from './Components/TopBar.jsx';
+import MediaCard from './Components/SongCards.jsx';
+import BottomNav from './Components/FooterBar.jsx';
 
 
 export default function App() {
