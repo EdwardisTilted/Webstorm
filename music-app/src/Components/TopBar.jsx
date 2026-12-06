@@ -28,7 +28,7 @@ export default function TopBar(
                     value={searchQuery}
                     onChange={(e) => onSearchChange(e.target.value)}
                     onFocus={onSearchFocus}
-                    className="bg-transparent outline-none text-sm flex-1 placeholder-neutral-500"
+                    className="w-full min-w-0 bg-transparent text-sm focus:outline-none"
                 />
                 <span className="text-neutral-800 text-sm">🔍</span>
             </div>
@@ -37,9 +37,13 @@ export default function TopBar(
             {!isSearchScreen && (
                 <button
                     onClick={onProfileClick}
-                    className="w-9 h-9 rounded-full overflow-hidden border border-neutral-700 bg-teal-900 flex items-center justify-center shrink-0"
+                    className="w-9 h-9 rounded-full overflow-hidden border border-neutral-1000 bg-teal-900 flex items-center justify-center shrink-0"
                 >
-                    <span className="text-xs font-bold text-teal-200">LZ</span>
+                    <img
+                        src="https://ew.com/thmb/h9GR1Bt6dGaVFnnT8sjHr3AJFSo=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Hoppers-022726-04-60288b7e510d491a8f351de388dc1b29.jpg" // Replace with your image path or imported asset
+                        alt="Profile"
+                        className="w-full h-full object-cover"
+                    />
                 </button>
             )}
         </header>

@@ -5,35 +5,14 @@ import TopBar from './Components/TopBar';
 import MediaCard from './Components/SongCards';
 import SongRow from './Components/SearchSongs';
 import BottomNav from './Components/FooterBar';
-import StemFaders from './Components/StemFader';
-
+import PlayerScreen from './Components/PlayerScreen';
 
 export default function App() {
     const [searchQuery, setSearchQuery] = useState('');
     const [activeTab, setActiveTab] = useState('home');
     const [recentSongs, setRecentSongs] = useState(searchSongsData);
     const [addedIds, setAddedIds] = useState([]);
-    const [isPlaying, setIsPlaying] = useState(false);
-    const [progress, setProgress] = useState(28);
-    const duration = 219;
-
-    const [stems, setStems] = useState({
-        mic: 50,
-        drums: 50,
-        eg: 50,
-        bass: 50,
-        acoustic: 50,
-    });
-
-    const handleStemChange = (key, newValue) => {
-        setStems((prev) => ({ ...prev, [key]: newValue }));
-    };
-
-    const formatTime = (secs) => {
-        const mins = Math.floor(secs / 60);
-        const remainingSecs = Math.floor(secs % 60);
-        return `${mins}:${remainingSecs < 10 ? '0' : ''}${remainingSecs}`;
-    };
+    const [selectedSong, setSelectedSong] = useState(null);
 
     // 1. Delete a single song from Recent Searches
     const handleDeleteSong = (idToDelete) => {
@@ -59,6 +38,15 @@ export default function App() {
             song.artist.toLowerCase().includes(searchQuery.toLowerCase())
     );
 
+    // If a song is selected, show the full-screen PlayerScreen (Placed AFTER all hooks)
+    if (selectedSong) {
+        return (
+            <PlayerScreen
+                song={selectedSong}
+                onBackClick={() => setSelectedSong(null)}
+            />
+        );
+    }
     return (
         <div className="min-h-screen bg-neutral-950 text-white w-full mx-auto pb-24 relative">
             <TopBar
@@ -106,10 +94,7 @@ export default function App() {
                     {/* Section 1: My mix (Responsive Horizontal Carousel) */}
                     <section className="mt-2 mb-8">
                         <h2 className="text-2xl md:text-3xl font-bold mb-3 tracking-tight">My mix</h2>
-                        <div
-                            onWheel={(e) => {
-                                e.currentTarget.scrollLeft += e.deltaY;
-                            }}
+                        <div onWheel={(e) => {e.currentTarget.scrollLeft += e.deltaY;}}
                             className="flex gap-3 md:gap-4 overflow-x-auto pb-2 no-scrollbar"
                         >
                             {homeData.myMix.map((mix) => (
@@ -118,6 +103,7 @@ export default function App() {
                                         cover={mix.cover}
                                         title={mix.title}
                                         artist={mix.artist}
+                                        onSelect={() => setSelectedSong(mix)}
                                         centerText={true}
                                     />
                                 </div>
